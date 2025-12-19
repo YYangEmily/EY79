@@ -1,0 +1,109 @@
+---
+title: "EY80 Analysis"
+author: "Emily Yang"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(tidyverse)
+library(dplyr)
+library(readxl)
+library(ggplot2)
+
+df <- read_excel("~/Documents/Experiments/12.16.25 EY80 Read 2.xlsx", 
+    sheet = "Lum")
+
+```
+
+```{r}
+
+newdf<- df %>%
+  group_by(ID) %>%
+  summarize(across(A1:G12, max)) 
+
+newdf1<- newdf %>%
+  slice(seq(from = 1, to = n(), by = 3))
+newdf2 <- newdf %>%
+  slice(seq(from = 2, to = n(), by = 3))
+newdf3<- newdf %>%
+  slice(seq(from = 3, to = n(), by = 3))
+ 
+min <-c(0,17,34,51,68,85,102,119,136,153,170,187,204,221,238,255,272,289,306,323,340,357,374,391,408,425,442,459,476,493,510,527,544,561) 
+
+i <- cbind(newdf1,min)
+j <- cbind(newdf2,min)
+k <- cbind(newdf3,min)
+
+```
+
+```{r}
+
+p <- ggplot(i, aes(x=min)) + 
+  geom_line(aes(y = A1), color="red") + 
+  geom_line(aes(y = A3), color="steelblue") + 
+  geom_line(aes(y = A5), color="red") + 
+  geom_line(aes(y = C1), color="red") +
+  geom_line(aes(y = C3), color="red") +
+  geom_line(aes(y = C5), color="steelblue") +
+  geom_line(aes(y = E1), color="red") +
+  geom_line(aes(y = E3), color="steelblue") +
+  geom_line(aes(y = E5), color="steelblue") +
+  geom_line(aes(y = G1), color="red") +
+  geom_line(aes(y = G3), color="red") +
+  geom_line(aes(y = G5), color="steelblue") +
+  geom_line(aes(y = G12), color="black") + 
+  geom_line(aes(y = A12), color="black") + 
+  geom_line(aes(y = C12), color="black")+
+  geom_line(aes(y = E12), color="black")+
+labs(title="EY80 Lum ",
+        x ="Time (min)", y = "Luminescence (AU)", color = "Legend")
+p
+#ggsave("Lum.png")
+
+q <- ggplot(j, aes(x=min)) + 
+  geom_line(aes(y = A1), color="red") + 
+  geom_line(aes(y = A3), color="steelblue") + 
+  geom_line(aes(y = A5), color="red") + 
+  geom_line(aes(y = C1), color="red") +
+  geom_line(aes(y = C3), color="red") +
+  geom_line(aes(y = C5), color="steelblue") +
+  geom_line(aes(y = E1), color="red") +
+  geom_line(aes(y = E3), color="steelblue") +
+  geom_line(aes(y = E5), color="steelblue") +
+  geom_line(aes(y = G1), color="red") +
+  geom_line(aes(y = G3), color="red") +
+  geom_line(aes(y = G5), color="steelblue") +
+  geom_line(aes(y = G12), color="black") + 
+  geom_line(aes(y = A12), color="black") + 
+  geom_line(aes(y = C12), color="black")+
+  geom_line(aes(y = E12), color="black")+
+labs(title="EY80 mCherry",
+        x ="Time (min)", y = "Fluorescence (AU)", color = "Legend")
+q
+#ggsave("mCherry.png")
+
+r <- ggplot(k, aes(x=min)) + 
+  geom_line(aes(y = A1), color="red") + 
+  geom_line(aes(y = A3), color="steelblue") + 
+  geom_line(aes(y = A5), color="red") + 
+  geom_line(aes(y = C1), color="red") +
+  geom_line(aes(y = C3), color="red") +
+  geom_line(aes(y = C5), color="steelblue") +
+  geom_line(aes(y = E1), color="red") +
+  geom_line(aes(y = E3), color="steelblue") +
+  geom_line(aes(y = E5), color="steelblue") +
+  geom_line(aes(y = G1), color="red") +
+  geom_line(aes(y = G3), color="red") +
+  geom_line(aes(y = G5), color="steelblue") +
+  geom_line(aes(y = G12), color="black") + 
+  geom_line(aes(y = A12), color="black") + 
+  geom_line(aes(y = C12), color="black")+
+  geom_line(aes(y = E12), color="black")+
+labs(title="EY80 GFP",
+        x ="Time (min)", y = "Fluorescence (AU)", color = "Legend")
+r
+#ggsave("GFP.png")
+
+```

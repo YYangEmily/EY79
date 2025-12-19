@@ -43,27 +43,30 @@ Min3 <-c(2750,2780,2810,2840,2870,2900,2930,2960,2990,3020,3050,3080,3110,3140,3
 i <- cbind(newdf1, Mins)
 j <- cbind(newdf2, Min2)
 k <- cbind(newdf3, Min3)
+l <- rbind(newdf1,newdf2,newdf3)
+min <- c(Mins, Min2,Min3)
 
+m<- cbind(l,min)
 ```
 
 ```{r}
 
 p <- ggplot(i, aes(x=Mins)) + 
   geom_line(aes(y = A1), color="steelblue") + 
-  geom_line(aes(y = A3), color="steelblue") + 
+  geom_line(aes(y = A3), color="red") + 
   geom_line(aes(y = A5), color="steelblue") + 
-  geom_line(aes(y = A7), color="steelblue") +
-  geom_line(aes(y = C1), color="steelblue") +
+  geom_line(aes(y = A7), color="red") +
+  geom_line(aes(y = C1), color="red") +
   geom_line(aes(y = C3), color="steelblue") +
   geom_line(aes(y = C5), color="steelblue") +
   geom_line(aes(y = C7), color="steelblue") + 
   geom_line(aes(y = E1), color="steelblue") +
-  geom_line(aes(y = E3), color="steelblue") +
+  geom_line(aes(y = E3), color="red") +
   geom_line(aes(y = E5), color="steelblue") +
-  geom_line(aes(y = E7), color="steelblue") +
-  geom_line(aes(y = G1), color="steelblue") +
+  geom_line(aes(y = E7), color="red") +
+  geom_line(aes(y = G1), color="red") +
   geom_line(aes(y = G3), color="steelblue") +
-  geom_line(aes(y = G5), color="steelblue") +
+  geom_line(aes(y = G5), color="red") +
   geom_line(aes(y = G7), color="steelblue") +
   geom_line(aes(y = G12), color="black") + 
   geom_line(aes(y = A12), color="black") + 
@@ -72,7 +75,7 @@ p <- ggplot(i, aes(x=Mins)) +
 labs(title="EY79 Day 1",
         x ="Time (min)", y = "Luminescence (AU)", color = "Legend")
 p
-#ggsave("EY76.png")
+#ggsave("Day1.png")
 
 q <- ggplot(j, aes(x=Min2)) + 
   geom_line(aes(y = A1), color="steelblue") + 
@@ -88,8 +91,8 @@ q <- ggplot(j, aes(x=Min2)) +
   geom_line(aes(y = E5), color="steelblue") +
   geom_line(aes(y = E7), color="red") +
   geom_line(aes(y = G1), color="red") +
-  geom_line(aes(y = G3), color="red") +
-  geom_line(aes(y = G5), color="steelblue") +
+  geom_line(aes(y = G3), color="steelblue") +
+  geom_line(aes(y = G5), color="red") +
   geom_line(aes(y = G7), color="steelblue") +
   geom_line(aes(y = G12), color="black") + 
   geom_line(aes(y = A12), color="black") + 
@@ -98,7 +101,7 @@ q <- ggplot(j, aes(x=Min2)) +
 labs(title="EY79 Day 2",
         x ="Time (min)", y = "Luminescence (AU)", color = "Legend")
 q
-#ggsave("EY76.png")
+#ggsave("Day2.png")
 
 r <- ggplot(k, aes(x=Min3)) + 
   geom_line(aes(y = A1), color="steelblue") + 
@@ -124,27 +127,64 @@ r <- ggplot(k, aes(x=Min3)) +
 labs(title="EY79 Day 3",
         x ="Time (min)", y = "Luminescence (AU)", color = "Legend")
 r
-#ggsave("EY76.png")
+#ggsave("Day3.png")
 
 ```
 
-```{}
-df1<- df %>%
-pivot_longer(cols=setdiff(colnames(df), c("ID", "Position")), names_to = "Fly", values_to ="Brightness")
+```{r}
 
-newdf1 <- df1 %>%
+r <- ggplot(j, aes(x=Min2)) + 
+  #geom_line(aes(y = A1), color="steelblue") + 
+  geom_line(aes(y = A3), color="red") + 
+  geom_point(aes(x=1580, y=1699),color="black") + 
+  #geom_line(aes(y = A5), color="steelblue") + 
+  geom_line(aes(y = A7), color="red") +
+  geom_point(aes(x=2540, y=1007),color="black") +
+  geom_line(aes(y = C1), color="red") +
+  geom_point(aes(x=2120, y=21090),color="black") +
+  #geom_line(aes(y = C3), color="steelblue") +
+  #geom_line(aes(y = C5), color="steelblue") +
+  #geom_line(aes(y = C7), color="steelblue") + 
+  #geom_line(aes(y = E1), color="steelblue") +
+  geom_line(aes(y = E3), color="red") +
+  geom_point(aes(x=1820, y=17033),color="black") +
+  #geom_line(aes(y = E5), color="steelblue") +
+  geom_line(aes(y = E7), color="red") +
+  geom_point(aes(x=1790, y=1727),color="black") +
+  geom_line(aes(y = G1), color="red") +
+  geom_point(aes(x=2060, y=18557),color="black") +
+  #geom_line(aes(y = G3), color="steelblue") +
+  geom_line(aes(y = G5), color="red") +
+  geom_point(aes(x=2390, y=3391),color="black") +
+  #geom_line(aes(y = G7), color="steelblue") +
+  geom_line(aes(y = G12), color="black") + 
+  geom_line(aes(y = A12), color="black") + 
+  geom_line(aes(y = C12), color="black")+
+  geom_line(aes(y = E12), color="black")+
+labs(title="EY79 When they stop moving",
+        x ="Time (min)", y = "Luminescence (AU)", color = "Legend")
+r
+#ggsave("Death.png")
+
+```
+
+```{r}
+ddf1<- df1 %>%
+pivot_longer(cols=setdiff(colnames(df1), c("ID", "Position")), names_to = "Fly", values_to ="Brightness")
+
+newddf1 <- ddf1 %>%
   group_by(ID, Fly) %>%
   summarize(max_bright = max(Brightness)) %>%
   ungroup()
-newdf1
+newddf1
 
 output <- tibble(Fly=NULL, ID = NULL, Position = NULL)
-for (i in c(1:nrow(df1))) {
-  lab <- df1$ID[i] 
-  fly <- df1$Fly[i]
-  pos <- df1$Position[i] 
-  brightness <- df1$Brightness[i]
-  max_value <- filter(newdf1, ID == lab & Fly == fly) %>%
+for (i in c(1:nrow(ddf1))) {
+  lab <- ddf1$ID[i] 
+  fly <- ddf1$Fly[i]
+  pos <- ddf1$Position[i] 
+  brightness <- ddf1$Brightness[i]
+  max_value <- filter(newddf1, ID == lab & Fly == fly) %>%
     select(max_bright) %>% pull()
   if (max_value == brightness) {
     output <- bind_rows(output, tibble(Fly=fly, ID = lab, Position = pos))
@@ -156,4 +196,67 @@ output1<- output %>%
 pivot_wider(id_cols = ID, names_from = Fly, values_from = Position)
 output1
 
+```
+
+```{r}
+ddf1<- df2 %>%
+pivot_longer(cols=setdiff(colnames(df2), c("ID", "Position")), names_to = "Fly", values_to ="Brightness")
+
+newddf1 <- ddf1 %>%
+  group_by(ID, Fly) %>%
+  summarize(max_bright = max(Brightness)) %>%
+  ungroup()
+newddf1
+
+output <- tibble(Fly=NULL, ID = NULL, Position = NULL)
+for (i in c(1:nrow(ddf1))) {
+  lab <- ddf1$ID[i] 
+  fly <- ddf1$Fly[i]
+  pos <- ddf1$Position[i] 
+  brightness <- ddf1$Brightness[i]
+  max_value <- filter(newddf1, ID == lab & Fly == fly) %>%
+    select(max_bright) %>% pull()
+  if (max_value == brightness) {
+    output <- bind_rows(output, tibble(Fly=fly, ID = lab, Position = pos))
+  }
+}
+
+
+output2<- output %>%
+pivot_wider(id_cols = ID, names_from = Fly, values_from = Position)
+output2
+
+noutput2 <- cbind(output2, Min2)
+  
+
+```
+
+```{r}
+ddf1<- df3 %>%
+pivot_longer(cols=setdiff(colnames(df2), c("ID", "Position")), names_to = "Fly", values_to ="Brightness")
+
+newddf1 <- ddf1 %>%
+  group_by(ID, Fly) %>%
+  summarize(max_bright = max(Brightness)) %>%
+  ungroup()
+newddf1
+
+output <- tibble(Fly=NULL, ID = NULL, Position = NULL)
+for (i in c(1:nrow(ddf1))) {
+  lab <- ddf1$ID[i] 
+  fly <- ddf1$Fly[i]
+  pos <- ddf1$Position[i] 
+  brightness <- ddf1$Brightness[i]
+  max_value <- filter(newddf1, ID == lab & Fly == fly) %>%
+    select(max_bright) %>% pull()
+  if (max_value == brightness) {
+    output <- bind_rows(output, tibble(Fly=fly, ID = lab, Position = pos))
+  }
+}
+
+
+output3<- output %>%
+pivot_wider(id_cols = ID, names_from = Fly, values_from = Position)
+output3
+noutput3 <- cbind(output3, Min3)
 ```

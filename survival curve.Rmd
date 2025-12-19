@@ -1,0 +1,38 @@
+---
+title: "Survival curves"
+author: "Emily Yang"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(tidyverse)
+library(dplyr)
+library(readxl)
+library(ggplot2)
+
+```
+
+```{r}
+Day <- c(0, 1, 2, 3,4,5,6,7)
+OD1 <- c(100,95,95,95,95,95,95,95)
+OD5 <- c(100,81,76,76,76,76,76,76)
+OD10 <- c(100,89,89,89,89,78,78,78) 
+Uninjected <- c(100,100,100,100,100,100,100,100)
+Type <- c("OD 1","OD 5","OD 10"," Uninject")
+r <- cbind(Day, OD1, OD5,OD10, Uninjected)
+r <- as.data.frame(r)
+r
+
+
+p <- ggplot(r, aes(x= Day)) + 
+  geom_step(aes(y = OD1, color="OD 1"),linewidth=1) +
+  geom_step(aes(y = OD5, color="OD 5"),linewidth=1) +
+  geom_step(aes(y = OD10, color="OD 10"),linewidth=1) +
+  geom_step(aes(y = Uninjected, color="Uninjected"),linewidth=1)+
+labs(title="Survival Curve",
+        x ="Day", y = "% Survival", color = "Legend")
+p
+#ggsave("Survival.png")
+```
