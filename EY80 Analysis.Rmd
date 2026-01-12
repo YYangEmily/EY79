@@ -12,7 +12,7 @@ library(dplyr)
 library(readxl)
 library(ggplot2)
 
-df <- read_excel("~/Documents/Experiments/12.16.25 EY80 Read 2.xlsx", 
+df <- read_excel("~/Documents/Experiments/2025/12.16.25 EY80 Read 2.xlsx", 
     sheet = "Lum")
 
 ```
@@ -105,5 +105,42 @@ labs(title="EY80 GFP",
         x ="Time (min)", y = "Fluorescence (AU)", color = "Legend")
 r
 #ggsave("GFP.png")
+
+```
+
+```{r}
+q <- ggplot(j, aes(x=min)) + 
+  geom_line(aes(y = A1), color="red") + 
+  geom_line(aes(y = C1), color="red") + 
+  geom_line(aes(y = E1), color="red") + 
+  geom_line(aes(y = G1), color="red") + 
+  geom_line(aes(y = A12), color="black") + 
+labs(title="G219 mCherry",
+        x ="Time (min)", y = "Fluorescence (AU)", color = "Legend")
+q
+#ggsave("G219 mCherry.png")
+
+q <- ggplot(j, aes(x=min)) + 
+  geom_line(aes(y = A3), color="steelblue") +
+  geom_line(aes(y = C3), color="red") +
+  geom_line(aes(y = E3), color="steelblue") +
+  geom_line(aes(y = G3), color="red")+
+  geom_line(aes(y = C12), color="black")+
+labs(title="G220 mCherry",
+        x ="Time (min)", y = "Fluorescence (AU)", color = "Legend")
+q
+#ggsave("G220 mCherry.png") 
+
+r <- ggplot(k, aes(x=min)) + 
+  geom_line(aes(y = A5), color="red") +
+  geom_line(aes(y = C5), color="steelblue") +
+  geom_line(aes(y = E5), color="steelblue") +
+  geom_line(aes(y = G5), color="steelblue") +
+  geom_line(aes(y = E12), color="black")+
+  geom_line(aes(y = G12), color="black")+
+labs(title="G222 GFP",
+        x ="Time (min)", y = "Fluorescence (AU)", color = "Legend")
+r
+#ggsave("G222GFP.png")
 
 ```
